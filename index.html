@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omori-JS</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./sprites/others/icon.webp" />
+  </head>
+
+  <body>
+    <div id="disclamer">
+      <div id="disc-text">
+        <div id="d-text">
+          <span id="caution">CAUTION:</span> <br />
+          This product contains spoilers! <br />
+          If you have not played the original game
+          <span id="game-link"
+            ><a
+              href="https://store.steampowered.com/app/1150690/OMORI/"
+              target="_blank"
+              >OMORI</a
+            ></span
+          >, <br />
+          I strongly recommend completing it before proceeding. <br />
+          By clicking "I accept," you agree to potential spoilers.<br />
+        </div>
+      </div>
+      <div id="disc-button">
+        <div id="d-button"><b>I Accept</b></div>
+      </div>
+    </div>
+
+    <!-- Character selector (top-right) -->
+    <div id="char-select">
+      <div id="char-select-title">Char-Select</div>
+      <div id="char-options"></div>
+    </div>
+
+    <div id="menu">
+      <div id="title-sprite">
+        <div id="title-anim">
+          <img
+            src="./sprites/others/title-menu/title-menu-anim-1.png"
+            alt="#"
+          />
+        </div>
+        <img src="./sprites/others/title-menu/title-menu.png" alt="#" />
+      </div>
+      <div id="sunny-sprite">
+        <img src="./sprites/others/sunny-menu/sunny-menu-1.png" alt="#" />
+      </div>
+
+      <div id="menu-buttons-wrap">
+        <div id="top-bar">
+          <div id="guide-info-wrap"></div>
+          <div id="guide"> Guide </div>
+        </div>
+        <div id="bottom-bar">
+          <div id="bot-button-wrapper">
+            <div class="m-button" id="m-button">PLAY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    
+
+    <!-- Scripts -->
+
+    <script src="./casingpatcher.js"></script>
+    <script src="./sfx.js"></script>
+    <script src="./text/desc.js"></script>
+    <script src="./utils.js"></script>
+    <script src="./triggersinit.js"></script>
+    <script src="./directioninput.js"></script>
+    <script src="./overworld.js"></script>
+    <script src="./gameobject.js"></script>
+    <script src="./person.js"></script>
+    <script src="./sprite.js"></script>
+    <script src="./doors.js"></script>
+    <script src="./mapsconfig.js"></script>
+    <script src="./overworldmaping.js"></script>
+    <script src="./multiplayer.js"></script>
+    <script src="./init.js"></script>
+    <script src="./tp.js"></script>
+
+    <script>
+      // Register service worker to pre-cache non-JS assets for faster reloads
+      if ('serviceWorker' in navigator) {
+        try {
+          navigator.serviceWorker.register('/sw.js').then(reg => {
+            console.info('[SW] registered', reg.scope);
+          }).catch(err => {
+            console.warn('[SW] registration failed', err);
+          });
+        } catch (e) {
+          console.warn('[SW] registration error', e);
+        }
+      }
+    </script>
+  </body>
+</html>
+

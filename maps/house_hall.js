@@ -1,0 +1,98 @@
+// house_hall.js - HouseHall map
+(function() {
+  window.MapsConfig = window.MapsConfig || {};
+
+  window.MapsConfig.HouseHall = {
+    lowerSrc: "./sprites/places/househall.png",
+    upperSrc: "./sprites/places/househall-layout.png",
+    gameObjects: {
+      Sunny: new Person({
+        isPlayerControled: true,
+        x: utils.withGrid(3),
+        y: utils.withGrid(4),
+        src: "./sprites/chars/sunny.png",
+        direction: "down",
+        offsetY: -6,
+      }),
+      DoorBackyard: new Doors({
+        x: utils.withGrid(11),
+        y: utils.withGrid(3),
+        src: "./invisdoor.png",
+        changeMap: "BACKYARD1",
+        invisible: true
+      }),
+
+      DoorToStreet: new Doors({
+        x: utils.withGrid(7),
+        y: utils.withGrid(11),
+        src: "./invisdoor.png",
+        changeMap: "STREET",
+        invisible: true
+      }),
+    },
+
+    triggers: {
+      [utils.asGridCord(11, 3)]: ['onPressTrigger', 'BACKYARD1', 'changeMap', 'door'],
+      [utils.asGridCord(11, 4)]: ['onStepTrigger', 'BACKYARD1', 'noSFX'],
+      [utils.asGridCord(7, 11)]: ['onStepTrigger', 'STREET', 'noSFX'],
+      [utils.asGridCord(3, 3)]: ['onPressTrigger', 'HouseStairs', 'changeMap'],
+      [utils.asGridCord(0, 5)]: ['onStepTrigger', 'HouseKitchen', 'noSFX'],
+      [utils.asGridCord(0, 9)]: ['onStepTrigger', 'HouseDiner', 'noSFX'],
+      [utils.asGridCord(4, 3)]: ['onPressTrigger', 'info', (window.textConfig.stickers && window.textConfig.stickers.sticker3) ? window.textConfig.stickers.sticker3[0] : ""],
+      [utils.asGridCord(5, 3)]: ['onPressTrigger', 'info', window.textConfig.fireplace],
+      [utils.asGridCord(6, 3)]: ['onPressTrigger', 'info', window.textConfig.fireplace],
+      [utils.asGridCord(7, 3)]: ['onPressTrigger', 'info', window.textConfig.windows],
+      [utils.asGridCord(12, 4)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(12, 5)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(12, 10)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(11, 10)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(10, 10)]: ['onPressTrigger', 'info', window.textConfig.photos],
+      [utils.asGridCord(9, 10)]: ['onPressTrigger', 'info', window.textConfig.rack],
+      [utils.asGridCord(3, 10)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(2, 10)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(2, 7)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+      [utils.asGridCord(2, 8)]: ['onPressTrigger', 'info', window.textConfig.boxes],
+    }, 
+
+    walls: {
+      [utils.asGridCord(2, 3)]: true,
+      [utils.asGridCord(3, 3)]: true,
+      [utils.asGridCord(4, 3)]: true,
+      [utils.asGridCord(5, 3)]: true,
+      [utils.asGridCord(6, 3)]: true,
+      [utils.asGridCord(7, 3)]: true,
+      [utils.asGridCord(8, 3)]: true,
+      [utils.asGridCord(9, 3)]: true,
+      [utils.asGridCord(10, 3)]: true,
+      [utils.asGridCord(12, 4)]: true,
+      [utils.asGridCord(12, 5)]: true,
+      [utils.asGridCord(13, 6)]: true,
+      [utils.asGridCord(13, 7)]: true,
+      [utils.asGridCord(13, 8)]: true,
+      [utils.asGridCord(13, 9)]: true,
+      [utils.asGridCord(12, 10)]: true,
+      [utils.asGridCord(11, 10)]: true,
+      [utils.asGridCord(10, 10)]: true,
+      [utils.asGridCord(9, 10)]: true,
+      [utils.asGridCord(8, 11)]: true,
+      [utils.asGridCord(7, 12)]: true,
+      [utils.asGridCord(6, 11)]: true,
+      [utils.asGridCord(5, 11)]: true,
+      [utils.asGridCord(4, 11)]: true,
+      [utils.asGridCord(3, 10)]: true,
+      [utils.asGridCord(2, 10)]: true,
+      [utils.asGridCord(1, 10)]: true,
+      [utils.asGridCord(0, 10)]: true,
+      [utils.asGridCord(-1, 9)]: true,
+      [utils.asGridCord(0, 8)]: true,
+      [utils.asGridCord(1, 8)]: true,
+      [utils.asGridCord(2, 8)]: true,
+      [utils.asGridCord(2, 7)]: true,
+      [utils.asGridCord(1, 6)]: true,
+      [utils.asGridCord(0, 6)]: true,
+      [utils.asGridCord(-1, 5)]: true,
+      [utils.asGridCord(0, 4)]: true,
+      [utils.asGridCord(1, 4)]: true,
+    },
+  };
+})();
